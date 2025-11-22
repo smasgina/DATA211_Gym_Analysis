@@ -1,0 +1,42 @@
+---
+title: "Project_Sem"
+author: "Sem"
+date: "2025-11-13"
+output:
+  pdf_document: default
+  html_document: default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r}
+library(readxl)
+library(dplyr)
+library(ggplot2)
+```
+
+```{r}
+Gym_data<-read_excel("C:/Users/semsi/Desktop/Data211 R/Gym Performance.xlsx")
+```
+
+```{r}
+Gym_data$Volume %>% mean(na.rm = TRUE)
+Gym_data$Volume %>% sd(na.rm = TRUE)
+Gym_data$Volume %>% range(na.rm = TRUE)
+```
+
+
+```{r}
+Gym_data %>%
+  ggplot(aes(x=Volume)) +
+  geom_histogram(color="black", fill="lightblue") +
+  labs(title = "Histogram of Daily Training Volume",
+       x = "Volume(repsx weight)",
+       y = "Frequency"
+  )
+```
+
+
+
